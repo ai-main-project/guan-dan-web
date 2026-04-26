@@ -125,9 +125,9 @@ export function SectionGameplay() {
             <TributeCard
               variant="resist"
               title="抗贡"
-              when="末游手中 2 张大王"
+              when="进贡方手握 2 张大王"
               gives="拒绝进贡"
-              gets="改由头游先出牌"
+              gets="进贡环节取消，由头游开局"
             />
           </div>
 
@@ -136,7 +136,7 @@ export function SectionGameplay() {
               示例 · 末游进贡（打 2 时）
             </div>
             <div className="flex flex-wrap items-center gap-6 md:gap-10">
-              <Step n="①" label="末游手牌中最大的非红心级牌">
+              <Step n="①" label="末游手中最大的牌（红桃级牌除外）">
                 <div className="flex gap-1.5">
                   <PlayingCard rank="BIG" suit="joker-red" size="sm" highlight />
                   <PlayingCard rank="A" suit="spade" size="sm" dim />
@@ -200,7 +200,7 @@ const ACTIONS = [
     id: "win",
     cn: "出完",
     tag: "结算",
-    desc: "出完手中所有牌，立即结算名次。出最后一手必须有牌可压或自己拿头。",
+    desc: "出完手中所有牌即获得当前名次，按先后顺序排定头游、二游、三游；最后一人为末游。",
     when: "手牌归零",
   },
   {

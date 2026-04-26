@@ -259,8 +259,6 @@ export function SectionHandTypes() {
                 "6 炸",
                 "7 炸",
                 "8 炸",
-                "9 炸",
-                "10 炸",
                 "王炸",
               ].map((t, i, arr) => (
                 <span key={t} className="flex items-center gap-2">
@@ -283,7 +281,9 @@ export function SectionHandTypes() {
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
               同张数炸弹比点数；不同张数炸弹比张数。
               <strong className="text-foreground">同花顺</strong>
-              夹在 5 炸与 6 炸之间，是唯一非「同点」的炸弹。
+              夹在 5 炸与 6 炸之间，是唯一非「同点」的炸弹。两副牌共 8 张同点，
+              因此 <strong className="text-foreground">最大同点炸弹为 8 炸</strong>，
+              再往上就是无敌的王炸。
             </p>
           </div>
         )}

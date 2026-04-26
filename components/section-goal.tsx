@@ -113,7 +113,8 @@ export function SectionGoal() {
             </p>
             <p className="mt-3 text-muted-foreground leading-relaxed">
               特别地，要 <strong className="text-foreground">过 A</strong>
-              ，必须本方在打 A 时仍能拿下头游 — 否则停在 A，下一局重打。
+              ，本方在打 A 这局必须拿下头游，且搭档不能是末游 ——
+              「一四」即便拿头也仅平手，需重打 A。
             </p>
           </div>
 
