@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  /* Jade theme — inspired by classical Chinese aesthetics */
+  --color-background: #f1ebdd;
+  --color-foreground: #1a2a22;
+  --color-muted: #e6dfce;
+  --color-muted-foreground: #5b6a5f;
+  --color-border: #d6cdb8;
+  --color-card: #f7f1e3;
+  --color-card-foreground: #1a2a22;
+
+  --color-primary: #1f5e4a;
+  --color-primary-foreground: #f1ebdd;
+  --color-accent: #c8924a;
+  --color-accent-foreground: #f1ebdd;
+
+  --color-suit-red: #b54b3a;
+  --color-suit-black: #1a2a22;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --radius: 0.375rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-serif);
+    font-feature-settings: "ss01";
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* Decorative serif numerals for section headers */
+  .numeral {
+    font-family: var(--font-serif);
+    font-feature-settings: "lnum", "ss01";
+    letter-spacing: -0.02em;
+  }
+}
