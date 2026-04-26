@@ -2,11 +2,11 @@ import { PlayingCard, type Rank, type Suit } from "./playing-card"
 import { SectionHeader } from "./section-header"
 
 const RANKS: Rank[] = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
-const SUITS: { key: Suit; name: string; cn: string }[] = [
-  { key: "spade", name: "Spades", cn: "黑桃" },
-  { key: "heart", name: "Hearts", cn: "红桃" },
-  { key: "club", name: "Clubs", cn: "梅花" },
-  { key: "diamond", name: "Diamonds", cn: "方块" },
+const SUITS: { key: Suit; cn: string; symbol: string }[] = [
+  { key: "spade", cn: "黑桃", symbol: "♠" },
+  { key: "heart", cn: "红桃", symbol: "♥" },
+  { key: "club", cn: "梅花", symbol: "♣" },
+  { key: "diamond", cn: "方块", symbol: "♦" },
 ]
 
 export function SectionDeck() {
@@ -15,7 +15,7 @@ export function SectionDeck() {
       <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
         <SectionHeader
           number="01"
-          eyebrow="The deck · 牌组"
+          eyebrow="牌组"
           title={<>牌从哪里来？</>}
           description={
             <>
@@ -30,7 +30,7 @@ export function SectionDeck() {
         {/* Deck composition card */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 mb-16">
           <div className="md:col-span-5 rounded-lg border border-border bg-card p-6">
-            <div className="text-xs tracking-wider uppercase text-muted-foreground">
+            <div className="text-xs tracking-[0.18em] text-muted-foreground">
               一副完整扑克
             </div>
             <div className="mt-2 flex items-baseline gap-3">
@@ -56,7 +56,7 @@ export function SectionDeck() {
           </div>
 
           <div className="md:col-span-5 rounded-lg border border-primary/30 bg-primary/5 p-6">
-            <div className="text-xs tracking-wider uppercase text-primary/80">
+            <div className="text-xs tracking-[0.18em] text-primary/80">
               掼蛋牌组
             </div>
             <div className="mt-2 flex items-baseline gap-3">
@@ -75,7 +75,7 @@ export function SectionDeck() {
               ].map(([v, l]) => (
                 <div key={l}>
                   <div className="numeral font-display text-2xl text-primary">{v}</div>
-                  <div className="text-[10px] tracking-wider uppercase text-muted-foreground mt-1">
+                  <div className="text-[10px] tracking-[0.12em] text-muted-foreground mt-1">
                     {l}
                   </div>
                 </div>
@@ -97,11 +97,19 @@ export function SectionDeck() {
             <div className="space-y-3 min-w-[640px]">
               {SUITS.map((suit) => (
                 <div key={suit.key} className="flex items-center gap-3">
-                  <div className="w-20 shrink-0 text-right pr-2">
-                    <div className="font-display text-sm">{suit.cn}</div>
-                    <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                      {suit.name}
-                    </div>
+                  <div className="w-20 shrink-0 text-right pr-2 flex items-baseline justify-end gap-1.5">
+                    <span
+                      className="font-display text-base"
+                      style={{
+                        color:
+                          suit.key === "heart" || suit.key === "diamond"
+                            ? "var(--color-suit-red)"
+                            : "var(--color-foreground)",
+                      }}
+                    >
+                      {suit.symbol}
+                    </span>
+                    <span className="font-display text-sm">{suit.cn}</span>
                   </div>
                   <div className="flex gap-1.5">
                     {RANKS.map((r) => (
@@ -112,10 +120,7 @@ export function SectionDeck() {
               ))}
               <div className="flex items-center gap-3 pt-4 border-t border-dashed border-border mt-4">
                 <div className="w-20 shrink-0 text-right pr-2">
-                  <div className="font-display text-sm">王</div>
-                  <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Jokers
-                  </div>
+                  <div className="font-display text-sm">王 牌</div>
                 </div>
                 <div className="flex gap-1.5">
                   <PlayingCard rank="BIG" suit="joker-red" size="xs" />
@@ -132,8 +137,8 @@ export function SectionDeck() {
         {/* Level card explainer */}
         <div className="mt-24 grid grid-cols-1 md:grid-cols-12 gap-8">
           <div className="md:col-span-5">
-            <div className="text-xs tracking-[0.18em] uppercase text-accent">
-              级牌 · Level Card
+            <div className="text-xs tracking-[0.18em] text-accent">
+              级牌 · 灵魂之牌
             </div>
             <h3 className="mt-3 font-display text-3xl md:text-4xl leading-tight">
               级牌：随等级而变的灵魂牌
@@ -151,13 +156,13 @@ export function SectionDeck() {
           </div>
 
           <div className="md:col-span-7 rounded-lg border border-border bg-card p-6 md:p-8">
-            <div className="text-xs tracking-wider uppercase text-muted-foreground mb-4">
+            <div className="text-xs tracking-[0.18em] text-muted-foreground mb-4">
               示例 · 当前打 2
             </div>
             <div className="flex items-end justify-between gap-2 flex-wrap">
               <Tier
                 label="王"
-                sub="Jokers"
+                sub="最大"
                 cards={[
                   { r: "BIG" as Rank, s: "joker-red" as Suit },
                   { r: "SMALL" as Rank, s: "joker-black" as Suit },
@@ -166,7 +171,7 @@ export function SectionDeck() {
               <Arrow />
               <Tier
                 label="级牌"
-                sub="2 · Level"
+                sub="本局点数 2"
                 accent
                 cards={[
                   { r: "2" as Rank, s: "heart" as Suit, highlight: true, badge: "百搭" },
@@ -203,7 +208,7 @@ export function SectionDeck() {
 function Arrow() {
   return (
     <div className="self-center font-display text-2xl text-muted-foreground/60 px-1">
-      &gt;
+      →
     </div>
   )
 }
@@ -226,7 +231,7 @@ function Tier({
           <div key={i} className="relative">
             <PlayingCard rank={c.r} suit={c.s} size="sm" highlight={c.highlight} />
             {c.badge && (
-              <span className="absolute -top-2 -right-2 rounded-full bg-accent text-accent-foreground text-[9px] uppercase tracking-wider px-1.5 py-0.5 font-medium">
+              <span className="absolute -top-2 -right-2 rounded-full bg-accent text-accent-foreground text-[9px] tracking-wider px-1.5 py-0.5 font-medium">
                 {c.badge}
               </span>
             )}
@@ -237,7 +242,7 @@ function Tier({
         <div className={`font-display text-sm ${accent ? "text-accent" : ""}`}>
           {label}
         </div>
-        <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+        <div className="text-[10px] tracking-[0.12em] text-muted-foreground">
           {sub}
         </div>
       </div>

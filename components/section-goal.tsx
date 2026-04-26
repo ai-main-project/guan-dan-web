@@ -6,7 +6,7 @@ export function SectionGoal() {
       <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
         <SectionHeader
           number="02"
-          eyebrow="The goal · 目标"
+          eyebrow="游戏目标"
           title={<>怎样才算赢？</>}
           description={
             <>
@@ -21,7 +21,7 @@ export function SectionGoal() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-stretch">
           <div className="md:col-span-6">
             <div className="rounded-lg border border-border bg-card p-8 h-full">
-              <div className="text-xs tracking-wider uppercase text-muted-foreground mb-6">
+              <div className="text-xs tracking-[0.18em] text-muted-foreground mb-6">
                 座位 · 对家为友
               </div>
               <SeatingDiagram />
@@ -40,27 +40,22 @@ export function SectionGoal() {
 
           <div className="md:col-span-6">
             <div className="rounded-lg border border-border bg-card p-8 h-full">
-              <div className="text-xs tracking-wider uppercase text-muted-foreground mb-6">
+              <div className="text-xs tracking-[0.18em] text-muted-foreground mb-6">
                 出完牌的次序 · 名次
               </div>
               <ol className="space-y-4">
                 {[
-                  ["头游", "Head", "首位出完所有牌的玩家。", "1st"],
-                  ["二游", "Second", "第二位出完牌的玩家。", "2nd"],
-                  ["三游", "Third", "第三位出完牌的玩家。", "3rd"],
-                  ["末游", "Last", "最后剩下未出完的玩家，需向头游进贡。", "4th"],
-                ].map(([cn, en, desc, badge]) => (
+                  ["头游", "首位出完所有牌的玩家。", "01"],
+                  ["二游", "第二位出完牌的玩家。", "02"],
+                  ["三游", "第三位出完牌的玩家。", "03"],
+                  ["末游", "最后剩下未出完的玩家，需向头游进贡。", "04"],
+                ].map(([cn, desc, badge]) => (
                   <li key={cn} className="flex items-start gap-4">
                     <div className="numeral font-display text-3xl text-primary leading-none w-10 shrink-0">
                       {badge}
                     </div>
                     <div>
-                      <div className="font-display text-lg leading-none">
-                        {cn}{" "}
-                        <span className="text-xs uppercase tracking-wider text-muted-foreground ml-1">
-                          {en}
-                        </span>
-                      </div>
+                      <div className="font-display text-lg leading-none">{cn}</div>
                       <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
                         {desc}
                       </p>
@@ -89,7 +84,7 @@ export function SectionGoal() {
                       <div className="w-12 h-16 rounded-md border border-border flex items-center justify-center font-display text-2xl text-foreground bg-background">
                         {r}
                       </div>
-                      <div className="text-[10px] uppercase tracking-wider text-muted-foreground">
+                      <div className="text-[10px] tracking-[0.12em] text-muted-foreground h-3">
                         {i === 0 ? "起步" : i === arr.length - 1 ? "终点" : ""}
                       </div>
                     </div>
@@ -126,7 +121,7 @@ export function SectionGoal() {
             <div className="rounded-lg border border-border overflow-hidden">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="bg-muted/60 text-xs uppercase tracking-wider text-muted-foreground">
+                  <tr className="bg-muted/60 text-xs tracking-[0.18em] text-muted-foreground">
                     <th className="text-left px-5 py-3 font-medium">同队名次</th>
                     <th className="text-left px-5 py-3 font-medium">俗称</th>
                     <th className="text-right px-5 py-3 font-medium">升级</th>
@@ -204,7 +199,7 @@ function SeatingDiagram() {
             >
               {p.label.split(" · ")[0]}
             </div>
-            <div className="text-[11px] tracking-wider uppercase text-muted-foreground">
+            <div className="text-[11px] tracking-[0.12em] text-muted-foreground">
               {p.label.split(" · ")[1]}
             </div>
           </div>

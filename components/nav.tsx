@@ -4,8 +4,8 @@ export function Nav() {
       <div className="mx-auto max-w-6xl px-6 h-14 flex items-center justify-between">
         <a href="#top" className="flex items-baseline gap-2 group">
           <span className="font-display text-lg leading-none">掼蛋</span>
-          <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground group-hover:text-foreground transition-colors">
-            Guandan · Visual Guide
+          <span className="text-xs tracking-[0.18em] text-muted-foreground group-hover:text-foreground transition-colors">
+            图解教程
           </span>
         </a>
         <ul className="hidden md:flex items-center gap-7 text-sm">
@@ -27,7 +27,7 @@ export function Nav() {
         </ul>
         <a
           href="#play"
-          className="text-xs uppercase tracking-wider px-3 py-1.5 rounded-full border border-foreground/15 hover:border-foreground/40 transition-colors"
+          className="text-xs tracking-[0.18em] px-3 py-1.5 rounded-full border border-foreground/15 hover:border-foreground/40 transition-colors"
         >
           上桌 →
         </a>

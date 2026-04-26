@@ -11,8 +11,8 @@ export function SectionHeader({
 }) {
   return (
     <div className="mb-16">
-      <div className="text-xs tracking-[0.18em] uppercase text-muted-foreground flex items-center gap-2">
-        <span className="numeral text-primary text-sm not-italic">Section {number}</span>
+      <div className="text-xs tracking-[0.18em] text-muted-foreground flex items-center gap-2">
+        <span className="numeral text-primary text-sm not-italic">第 {number} 节</span>
         <span aria-hidden>·</span>
         <span>{eyebrow}</span>
       </div>

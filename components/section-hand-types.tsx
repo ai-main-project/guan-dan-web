@@ -10,25 +10,25 @@ type Card = { r: Rank; s: Suit; highlight?: boolean }
 type Hand = {
   id: string
   cn: string
-  en: string
+  count: string
   desc: string
   example: Card[]
-  badge?: string
-  bombTier?: number // for bombs ordering
+  badge?: "炸弹" | "终极"
+  bombTier?: number
 }
 
 const BASIC: Hand[] = [
   {
     id: "single",
     cn: "单张",
-    en: "Single",
+    count: "1 张",
     desc: "1 张牌。最小的牌型，但也是收尾的关键。",
     example: [{ r: "5", s: "spade" }],
   },
   {
     id: "pair",
     cn: "对子",
-    en: "Pair",
+    count: "2 张",
     desc: "2 张相同点数的牌（花色不限）。",
     example: [
       { r: "9", s: "heart" },
@@ -38,7 +38,7 @@ const BASIC: Hand[] = [
   {
     id: "triple",
     cn: "三同张",
-    en: "Triple",
+    count: "3 张",
     desc: "3 张相同点数。通常作为「三带二」的一部分。",
     example: [
       { r: "7", s: "spade" },
@@ -49,7 +49,7 @@ const BASIC: Hand[] = [
   {
     id: "tripair",
     cn: "三带二",
-    en: "Triple + Pair",
+    count: "5 张",
     desc: "3 张相同 + 1 个对子，共 5 张。比较时只看三同的点数。",
     example: [
       { r: "K", s: "spade", highlight: true },
@@ -62,7 +62,7 @@ const BASIC: Hand[] = [
   {
     id: "straight",
     cn: "顺子",
-    en: "Straight",
+    count: "5 张",
     desc: "5 张连续点数（不计花色）。A 可作 1 或 14，但只能选其一。",
     example: [
       { r: "5", s: "club" },
@@ -75,7 +75,7 @@ const BASIC: Hand[] = [
   {
     id: "tube",
     cn: "连对（木板）",
-    en: "Consecutive Pairs",
+    count: "6 张",
     desc: "3 个连续对子，共 6 张，俗称「木板」。",
     example: [
       { r: "5", s: "spade" },
@@ -89,7 +89,7 @@ const BASIC: Hand[] = [
   {
     id: "plate",
     cn: "钢板",
-    en: "Plate",
+    count: "6 张",
     desc: "2 个连续的三同张，共 6 张，俗称「钢板」。",
     example: [
       { r: "8", s: "spade" },
@@ -106,7 +106,7 @@ const BOMBS: Hand[] = [
   {
     id: "bomb4",
     cn: "四炸",
-    en: "4-Bomb",
+    count: "4 张同点",
     desc: "4 张相同点数。最弱的炸弹，可压一切非炸牌型。",
     example: [
       { r: "6", s: "spade" },
@@ -115,12 +115,12 @@ const BOMBS: Hand[] = [
       { r: "6", s: "diamond" },
     ],
     bombTier: 1,
-    badge: "Bomb",
+    badge: "炸弹",
   },
   {
     id: "bomb5",
     cn: "五炸",
-    en: "5-Bomb",
+    count: "5 张同点",
     desc: "5 张相同点数。可压同花顺以下的任何炸弹。",
     example: [
       { r: "Q", s: "spade" },
@@ -130,12 +130,12 @@ const BOMBS: Hand[] = [
       { r: "Q", s: "spade" },
     ],
     bombTier: 2,
-    badge: "Bomb",
+    badge: "炸弹",
   },
   {
     id: "flush",
     cn: "同花顺",
-    en: "Straight Flush",
+    count: "5 张同花连续",
     desc: "5 张同一花色的连续顺子，俗称「火箭」。位列五炸之上、六炸之下。",
     example: [
       { r: "8", s: "heart" },
@@ -145,12 +145,12 @@ const BOMBS: Hand[] = [
       { r: "Q", s: "heart" },
     ],
     bombTier: 3,
-    badge: "Bomb",
+    badge: "炸弹",
   },
   {
     id: "bomb6",
     cn: "六炸",
-    en: "6-Bomb",
+    count: "6 张同点",
     desc: "6 张相同点数。可压同花顺。",
     example: [
       { r: "10", s: "spade" },
@@ -161,12 +161,12 @@ const BOMBS: Hand[] = [
       { r: "10", s: "heart" },
     ],
     bombTier: 4,
-    badge: "Bomb",
+    badge: "炸弹",
   },
   {
     id: "bomb78",
     cn: "七 / 八炸",
-    en: "7- & 8-Bomb",
+    count: "7-8 张同点",
     desc: "7 或 8 张相同点数。极少出现，仅次于王炸。",
     example: [
       { r: "A", s: "spade" },
@@ -178,12 +178,12 @@ const BOMBS: Hand[] = [
       { r: "A", s: "club" },
     ],
     bombTier: 5,
-    badge: "Bomb",
+    badge: "炸弹",
   },
   {
     id: "rocket",
     cn: "王炸",
-    en: "Joker Bomb",
+    count: "全部 4 张王",
     desc: "两副牌中全部 4 张王。最大牌型，无敌。",
     example: [
       { r: "BIG", s: "joker-red" },
@@ -192,7 +192,7 @@ const BOMBS: Hand[] = [
       { r: "SMALL", s: "joker-black" },
     ],
     bombTier: 6,
-    badge: "Ultimate",
+    badge: "终极",
   },
 ]
 
@@ -205,7 +205,7 @@ export function SectionHandTypes() {
       <div className="mx-auto max-w-6xl px-6 py-24 md:py-32">
         <SectionHeader
           number="03"
-          eyebrow="Hand types · 牌型"
+          eyebrow="牌型"
           title={<>能出哪些牌？</>}
           description={
             <>
@@ -221,24 +221,21 @@ export function SectionHandTypes() {
         <div className="inline-flex rounded-md border border-border bg-card p-1 mb-8">
           {(
             [
-              ["basic", "基础牌型", "Basic"],
-              ["bomb", "炸弹", "Bombs"],
+              ["basic", "基础牌型"],
+              ["bomb", "炸弹"],
             ] as const
-          ).map(([k, cn1, en]) => (
+          ).map(([k, label]) => (
             <button
               key={k}
               onClick={() => setTab(k)}
               className={cn(
-                "px-4 py-2 rounded-sm text-sm font-medium transition-colors flex items-baseline gap-2",
+                "px-5 py-2 rounded-sm text-sm font-medium transition-colors",
                 tab === k
                   ? "bg-primary text-primary-foreground"
                   : "text-muted-foreground hover:text-foreground",
               )}
             >
-              <span>{cn1}</span>
-              <span className="text-[10px] uppercase tracking-wider opacity-70">
-                {en}
-              </span>
+              {label}
             </button>
           ))}
         </div>
@@ -251,8 +248,8 @@ export function SectionHandTypes() {
 
         {tab === "bomb" && (
           <div className="mt-12 rounded-lg border border-border bg-muted/40 p-6 md:p-8">
-            <div className="text-xs tracking-wider uppercase text-muted-foreground mb-3">
-              炸弹大小排序 · From small to ultimate
+            <div className="text-xs tracking-[0.18em] text-muted-foreground mb-3">
+              炸弹大小排序 · 由小至王
             </div>
             <div className="flex items-center gap-2 flex-wrap text-sm">
               {[
@@ -301,15 +298,15 @@ function HandCard({ hand }: { hand: Hand }) {
       <div className="flex items-baseline justify-between gap-3 mb-4">
         <div>
           <div className="font-display text-2xl text-foreground">{hand.cn}</div>
-          <div className="text-xs uppercase tracking-wider text-muted-foreground mt-0.5">
-            {hand.en}
+          <div className="text-xs tracking-[0.12em] text-muted-foreground mt-0.5">
+            {hand.count}
           </div>
         </div>
         {hand.badge && (
           <span
             className={cn(
-              "text-[10px] uppercase tracking-wider px-2 py-1 rounded-full",
-              hand.badge === "Ultimate"
+              "text-[10px] tracking-[0.12em] px-2 py-1 rounded-full",
+              hand.badge === "终极"
                 ? "bg-primary text-primary-foreground"
                 : "bg-accent/15 text-accent border border-accent/30",
             )}
@@ -318,7 +315,7 @@ function HandCard({ hand }: { hand: Hand }) {
           </span>
         )}
       </div>
-      <div className="flex items-end gap-1 min-h-[5.5rem]">
+      <div className="flex items-end gap-1 min-h-24">
         {hand.example.map((c, i) => (
           <PlayingCard
             key={i}

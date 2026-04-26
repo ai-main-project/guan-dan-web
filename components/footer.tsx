@@ -10,13 +10,13 @@ export function Footer() {
               一桌见高低。
             </div>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed max-w-md">
-              掼蛋（Guāndàn）发源于江苏淮安，是一种结合了升级与跑得快机制的合作型扑克游戏。
-              本指南为初学者而作，意在让你坐到牌桌前，便能听懂、出牌、配合。
+              掼蛋发源于江苏淮安，是一种结合了升级与跑得快机制的合作型扑克游戏。
+              本指南为初学者而作，意在让你坐到牌桌前便能听懂、出牌、配合。
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <div className="text-xs tracking-[0.18em] uppercase text-muted-foreground mb-3">
+            <div className="text-xs tracking-[0.18em] text-muted-foreground mb-3">
               快速跳转
             </div>
             <ul className="space-y-2 text-sm">
@@ -28,7 +28,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <div className="text-xs tracking-[0.18em] uppercase text-muted-foreground mb-3">
+            <div className="text-xs tracking-[0.18em] text-muted-foreground mb-3">
               术语速查
             </div>
             <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
@@ -53,9 +53,9 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 pt-6 border-t border-border flex items-center justify-between text-xs uppercase tracking-wider text-muted-foreground flex-wrap gap-3">
-          <span>掼蛋图解教程 · A Visual Guide to Guandan</span>
-          <span className="font-display italic">© 玉色 · jade theme</span>
+        <div className="mt-14 pt-6 border-t border-border flex items-center justify-between text-xs tracking-[0.18em] text-muted-foreground flex-wrap gap-3">
+          <span>掼蛋图解教程</span>
+          <span className="font-display italic">© 玉色主题</span>
         </div>
       </div>
     </footer>

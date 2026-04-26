@@ -22,13 +22,13 @@ const jetbrains = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "掼蛋：图解教程 · A Visual Guide to Guandan",
+  title: "掼蛋图解教程",
   description:
-    "掼蛋（Guandan）的可视化入门教程 — 牌组、目标、牌型与玩法，一步步学会这门源自江苏淮安的国民扑克游戏。",
+    "掼蛋的可视化入门教程——牌组、目标、牌型与玩法，一步步学会这门源自江苏淮安的国民扑克游戏。",
   openGraph: {
-    title: "掼蛋：图解教程",
+    title: "掼蛋图解教程",
     description:
-      "Learn Guandan, the Chinese card game — a visual guide covering the deck, the goal, hand types, and turn-by-turn play.",
+      "用图示一步步带你入门掼蛋：四人两队、对家为伴，从打 2 起步直至过 A 取胜。",
     type: "website",
   },
 }
